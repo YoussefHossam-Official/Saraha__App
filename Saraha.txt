@@ -1,0 +1,21 @@
+---------------SDLC (Software development life cycle)----------------
+1-planning => requirements  from client
+2-analysis => if any changes in requirements and how to implement it
+3-design => stuctured or object oriented analysis =>(the main focus ondata structure and real world objects are implement )
+,(UML diagram on youtube)
+4-implementation => coding
+5-testing & intgration
+6- mantainance
+----------------------------Saraha APP
+00-dotenv
+8-project  setup
+9-DB-Connection & userModel
+10-Signup
+11-Hashing vs encryption (symmetric vs asymmetric encryption)
+12-JWT & 
+--------------------------------------------------
+12-BEARER JWT & middlweare
+13-sendEmail
+14-user profile CRUD [get profile , update profile , freeze profile, share profile]
+15-message crud and populate
+16-validation
