@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
-let genderEnum = ["male", "female"];
+let genderEnum = { male: "male", female: "female" };
+let roleEnum = { user: "user", admin: "admin" };
 export const userSchema = new mongoose.Schema(
   {
     firstName: {
@@ -7,6 +8,11 @@ export const userSchema = new mongoose.Schema(
       required: true,
       minLingth: [2, "too short"],
       maxLingth: [20, "too long"],
+    },
+    role: {
+      type: String,
+      enum: Object.values(roleEnum),
+      default: roleEnum.user,
     },
     lastName: {
       type: String,
@@ -30,8 +36,8 @@ export const userSchema = new mongoose.Schema(
       enum: {
         values: Object.values(genderEnum),
         message: `only allwod values ${Object.values(genderEnum)}`,
+        default: genderEnum.male,
       },
-      default: genderEnum.male,
     },
     phone: String,
     confirmemail: Date,
@@ -42,6 +48,9 @@ export const userSchema = new mongoose.Schema(
     toObject: { virtuals: true },
   }
 );
+export const userModel =
+  mongoose.models.user || mongoose.model("user", userSchema);
+
 // userSchema
 //   .virtual("fullName")
 //   .set(function (value) {
@@ -51,5 +60,3 @@ export const userSchema = new mongoose.Schema(
 //   .get(function () {
 //     return this.firstName + " " + this.lastName;
 //   });
-export const userModel =
-  mongoose.models.user || mongoose.model("user", userSchema);

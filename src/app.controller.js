@@ -6,7 +6,7 @@ import { glopalErorrHander } from "./utils/respose.js";
 
 const bootstab = () => {
   const app = express(),
-    port = 3000;
+    port = process.env.PORT || 5000;
   app.use(express.json());
   //DB
   checkConnection();

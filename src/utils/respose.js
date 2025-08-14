@@ -17,5 +17,8 @@ export const successResponse = ({
 export const glopalErorrHander = (error, req, res, next) => {
   return res
     .status(error.cause || 500)
-    .json({ message: error.message, stack: error.stack });
+    .json({
+      message: error.message,
+      stack: process.env.MOD==="DEV" ? error.stack : undefined
+    });
 };

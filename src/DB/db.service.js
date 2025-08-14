@@ -6,9 +6,9 @@ export const findOne = ({
 } = {}) => {
   return model.findOne(filter).select(select).populate(populate);
 };
-export const findByID = ({ model, id } = {}) => {
-  return model.findById(id);
-}
+// export const findByID = ({ model, id } = {}) => {
+//   return model.findById(id);
+// }
 export const create = async ({
   model,
   data = [{}],
@@ -16,3 +16,4 @@ export const create = async ({
 }) => {
   return await model.create( data, options);
 };
+
